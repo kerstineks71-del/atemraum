@@ -1,0 +1,19 @@
+{
+  "name": "Atemraum",
+  "short_name": "Atemraum",
+  "description": "Ruhige Atemübungen zur Selbstregulation und Entspannung.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

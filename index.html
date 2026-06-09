@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f2ea" />
+    <meta
+      name="description"
+      content="Atemraum begleitet ruhige Atemübungen zur Selbstregulation und Entspannung."
+    />
+    <title>Atemraum</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="practice-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Regulation durch Atem</p>
+            <h1 id="app-title">Atemraum</h1>
+          </div>
+          <label class="volume-control">
+            <span id="volume-label">60%</span>
+            <input id="volume" type="range" min="0" max="100" value="60" aria-label="Lautstärke" />
+          </label>
+        </div>
+
+        <div class="breath-stage" aria-live="polite">
+          <div class="breath-ring" id="breath-ring">
+            <div class="breath-core">
+              <span id="phase-label">Bereit</span>
+              <strong id="phase-count">0</strong>
+            </div>
+          </div>
+          <p id="guidance-text">Wähle eine Übung und starte, wenn du bereit bist.</p>
+        </div>
+
+        <div class="session-bar" aria-label="Sitzungsfortschritt">
+          <span id="elapsed-time">00:00</span>
+          <div class="progress-track">
+            <div id="progress-fill"></div>
+          </div>
+          <span id="total-time">03:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="primary-control" id="start-pause" type="button">
+            <span id="start-pause-icon" aria-hidden="true">▶</span>
+            <span id="start-pause-label">Start</span>
+          </button>
+          <button class="secondary-control" id="reset" type="button">
+            <span aria-hidden="true">↺</span>
+            <span>Zurücksetzen</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="settings-panel" aria-label="Atemübungen und Einstellungen">
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>Übung</h2>
+            <span id="cycle-summary">4 - 4 - 4 - 4</span>
+          </div>
+          <div class="exercise-list" id="exercise-list"></div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>Dauer</h2>
+            <span id="duration-label">3 Min.</span>
+          </div>
+          <input id="duration" type="range" min="1" max="11" step="1" value="3" list="duration-steps" />
+          <datalist id="duration-steps">
+            <option value="1"></option>
+            <option value="2"></option>
+            <option value="3"></option>
+            <option value="4"></option>
+            <option value="5"></option>
+            <option value="6"></option>
+            <option value="7"></option>
+            <option value="8"></option>
+            <option value="9"></option>
+            <option value="10"></option>
+            <option value="11"></option>
+          </datalist>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>Tempo</h2>
+            <span id="tempo-label">ruhiger</span>
+          </div>
+          <input id="tempo" type="range" min="1" max="3" step="1" value="2" list="tempo-steps" />
+          <datalist id="tempo-steps">
+            <option value="1"></option>
+            <option value="2"></option>
+            <option value="3"></option>
+          </datalist>
+          <div class="range-labels tempo-labels" aria-hidden="true">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>Ansicht</h2>
+            <span id="timer-ring-label">ohne Umlaufuhr</span>
+          </div>
+          <label class="toggle-row">
+            <input id="timer-ring-toggle" type="checkbox" />
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>Kreis-Umlaufuhr</span>
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>Audio</h2>
+            <span id="audio-label">aus</span>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Audio-Begleitung">
+            <button type="button" data-audio-mode="off">Aus</button>
+            <button type="button" data-audio-mode="tones">Töne</button>
+            <button type="button" data-audio-mode="ticks">Takt</button>
+            <button type="button" data-audio-mode="voice">Stimme</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <h2>Heute</h2>
+            <span id="completed-label">0 Runden</span>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span>Atemzüge</span>
+              <strong id="breath-count">0</strong>
+            </div>
+            <div>
+              <span>Fokus</span>
+              <strong id="focus-state">sanft</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section info-section">
+          <p>
+            Atemraum unterstützt Entspannung und Selbstregulation. Wenn Schwindel,
+            Atemnot oder Unwohlsein entsteht, bitte pausieren. Kein Ersatz für
+            medizinische oder therapeutische Beratung.
+          </p>
+          <p>Keine Accounts, kein Tracking. Einstellungen bleiben nur in diesem Browser gespeichert.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
